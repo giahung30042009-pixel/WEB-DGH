@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEAD HONDA DGH</title>
+
+<style>
+:root {
+  --red: #e4001b;
+  --dark: #17191d;
+  --gray: #f4f5f7;
+  --muted: #777;
+  --border: #e7e7e7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--dark);
+  background: white;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar {
+  padding: 9px 4%;
+  background: var(--dark);
+  color: white;
+  font-size: 12px;
+}
+
+.nav {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: var(--red);
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.logo small {
+  display: block;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+.btn {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 16px;
+  font-weight: bold;
+}
+
+.primary {
+  background: var(--red);
+  color: white;
+}
+
+.secondary {
+  background: var(--dark);
+  color: white;
+}
+
+.light {
+  background: var(--gray);
+  color: var(--dark);
+}
+
+.hero {
+  margin-top: 25px;
+  border-radius: 18px;
+  min-height: 360px;
+  padding: 55px;
+  background: linear-gradient(115deg,#17191d,#49101a);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(32px,5vw,52px);
+  margin: 12px 0;
+}
+
+.hero p {
+  max-width: 520px;
+  color: #ddd;
+  line-height: 1.7;
+}
+
+.hero-art {
+  font-size: 130px;
+}
+
+.section {
+  padding: 45px 0;
+}
+
+.section-title {
+  margin-bottom: 22px;
+}
+
+.section-title h2 {
+  margin-bottom: 5px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.category {
+  padding: 22px;
+  background: var(--gray);
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.category:hover {
+  background: #ffe8eb;
+  color: var(--red);
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.toolbar input,
+.toolbar select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  flex: 1;
+  min-width: 150px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+
+.product {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #0001;
+}
+
+.product-image {
+  height: 190px;
+  background: linear-gradient(135deg,#f4f5f7,#e7e8eb);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-placeholder {
+  font-size: 80px;
+}
+
+.product-info {
+  padding: 16px;
+}
+
+.product-info h3 {
+  margin: 8px 0;
+}
+
+.price {
+  color: var(--red);
+  font-size: 19px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.product-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.product-actions button {
+  flex: 1;
+  font-size: 12px;
+  padding: 10px 5px;
+}
+
+.stock {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.page {
+  display: none;
+  padding: 35px 0 60px;
+  min-height: 60vh;
+}
+
+.page.active {
+  display: block;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field {
+  margin-bottom: 13px;
+}
+
+.field.full {
+  grid-column: 1/-1;
+}
+
+.field label {
+  display: block;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--border);
+  padding: 15px 0;
+}
+
+footer {
+  margin-top: 40px;
+  padding: 35px 0;
+  background: var(--dark);
+  color: white;
+}
+
+footer p {
+  color: #ccc;
+  font-size: 13px;
+}
+
+.badge {
+  display: inline-block;
+  background: #ffe8eb;
+  color: var(--red);
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--dark);
+  color: white;
+  padding: 14px 18px;
+  border-radius: 8px;
+  display: none;
+  z-index: 50;
+}
+
+@media(max-width:750px) {
+  .hero {
+    padding: 30px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-art {
+    font-size: 80px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .categories {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  nav {
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+}
+
+@media(max-width:480px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .product-image {
+    height: 210px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+    HEAD HONDA DGH | Hỗ trợ khách hàng
+  </div>
+
+  <div class="container nav">
+    <div class="logo">
+      HONDA DGH
+      <small>MOTORCYCLE STORE</small>
+    </div>
+
+    <nav>
+      <a href="#" onclick="showPage('home')">Trang chủ</a>
+      <a href="#products" onclick="showPage('home')">Sản phẩm</a>
+      <a href="#" onclick="showPage('support')">Hỗ trợ</a>
+      <a href="#" onclick="showPage('cart')">Giỏ hàng (<span id="cartCount">0</span>)</a>
+    </nav>
+  </div>
+</header>
+
+<main id="homePage">
+
+<div class="container">
+  <section class="hero">
+    <div>
+      <span class="badge">HEAD HONDA DGH</span>
+      <h1>Khám phá thế giới<br>xe máy Honda</h1>
+      <p>
+        Tìm kiếm mẫu xe phù hợp, khám phá thông số,
+        màu sắc và gửi yêu cầu tư vấn mua xe.
+      </p>
+      <button class="btn primary"
+        onclick="document.getElementById('products').scrollIntoView()">
+        Khám phá sản phẩm →
+      </button>
+    </div>
+
+    <div class="hero-art">🏍️</div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Danh mục xe</h2>
+      <p>Lựa chọn dòng xe bạn quan tâm</p>
+    </div>
+
+    <div class="categories">
+      <div class="category" onclick="filterCategory('Tay ga')">🛵 Xe tay ga</div>
+      <div class="category" onclick="filterCategory('Xe số')">🏍️ Xe số</div>
+      <div class="category" onclick="filterCategory('Côn tay')">🏁 Xe côn tay</div>
+      <div class="category" onclick="filterCategory('Phụ tùng')">🔧 Phụ tùng</div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="section-title">
+      <h2>Sản phẩm nổi bật</h2>
+      <p>Thông tin giá và tồn kho trong dữ liệu demo</p>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" placeholder="Tìm kiếm xe..." oninput="renderProducts()">
+
+      <select id="category" onchange="renderProducts()">
+        <option value="all">Tất cả danh mục</option>
+        <option>Tay ga</option>
+        <option>Xe số</option>
+        <option>Côn tay</option>
+        <option>Phụ tùng</option>
+      </select>
+
+      <select id="sort" onchange="renderProducts()">
+        <option value="default">Sắp xếp mặc định</option>
+        <option value="asc">Giá thấp đến cao</option>
+        <option value="desc">Giá cao đến thấp</option>
+      </select>
+    </div>
+
+    <div id="productGrid" class="products"></div>
+  </section>
+</div>
+</main>
+
+<section id="cartPage" class="page">
+<div class="container">
+  <h1>Giỏ hàng</h1>
+  <div class="panel" id="cartItems"></div>
+  <div class="panel">
+    <h3>Tổng thanh toán dự kiến</h3>
+    <h2 class="price" id="cartTotal">0 ₫</h2>
+    <button class="btn primary" onclick="checkout()">Gửi yêu cầu đặt hàng</button>
+  </div>
+</div>
+</section>
+
+<section id="supportPage" class="page">
+<div class="container">
+  <h1>Hỗ trợ khách hàng</h1>
+  <p>Gửi yêu cầu để cửa hàng tiếp nhận và liên hệ tư vấn.</p>
+
+  <div class="panel">
+    <form id="supportForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Họ và tên *</label>
+          <input name="name" required>
+        </div>
+
+        <div class="field">
+          <label>Số điện thoại *</label>
+          <input name="phone" required pattern="[0-9+ .-]{9,15}">
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input name="email" type="email">
+        </div>
+
+        <div class="field">
+          <label>Loại hỗ trợ *</label>
+          <select name="type" required>
+            <option value="Đăng ký biển số xe">Đăng ký biển số xe</option>
+            <option value="Trả góp">Tư vấn trả góp</option>
+            <option value="Bảo hành xe">Bảo hành xe</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Nội dung yêu cầu *</label>
+          <textarea name="message" required></textarea>
+        </div>
+
+      </div>
+
+      <button class="btn primary">Gửi yêu cầu</button>
+    </form>
+  </div>
+</div>
+</section>
+
+<section id="checkoutPage" class="page">
+<div class="container">
+  <h1>Thông tin đặt hàng</h1>
+
+  <div class="panel">
+    <form id="checkoutForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Họ và tên *</label>
+          <input name="name" required>
+        </div>
+
+        <div class="field">
+          <label>Số điện thoại *</label>
+          <input name="phone" required pattern="[0-9+ .-]{9,15}">
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input name="email" type="email">
+        </div>
+
+        <div class="field">
+          <label>Phương thức thanh toán</label>
+          <select name="payment">
+            <option>Thanh toán tại cửa hàng</option>
+            <option>Chuyển khoản sau khi xác nhận</option>
+            <option>Tư vấn trả góp</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Địa chỉ *</label>
+          <input name="address" required>
+        </div>
+
+        <div class="field full">
+          <label>Ghi chú</label>
+          <textarea name="note"></textarea>
+        </div>
+
+      </div>
+
+      <button class="btn primary">Xác nhận gửi đơn</button>
+    </form>
+  </div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+  <h2>HEAD HONDA DGH</h2>
+  <p>Website demo giới thiệu và tiếp nhận yêu cầu mua xe.</p>
+  <p>Thông tin giá bán, khuyến mãi và bảo hành cần được xác nhận với cửa hàng.</p>
+</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = {
+  products: "dgh_products",
+  cart: "dgh_cart",
+  orders: "dgh_orders",
+  support: "dgh_support"
+};
+
+const initialProducts = [
+  {
+    id: 1,
+    name: "Honda Vision",
+    category: "Tay ga",
+    price: 32000000,
+    stock: 12,
+    image: "",
+    colors: ["Đen","Trắng","Đỏ"],
+    engine: "110 cc"
+  },
+  {
+    id: 2,
+    name: "Honda Air Blade 125",
+    category: "Tay ga",
+    price: 43000000,
+    stock: 8,
+    image: "",
+    colors: ["Đen","Đỏ"],
+    engine: "125 cc"
+  },
+  {
+    id: 3,
+    name: "Honda SH Mode",
+    category: "Tay ga",
+    price: 57000000,
+    stock: 5,
+    image: "",
+    colors: ["Trắng","Đen"],
+    engine: "125 cc"
+  },
+  {
+    id: 4,
+    name: "Honda Wave Alpha",
+    category: "Xe số",
+    price: 18000000,
+    stock: 15,
+    image: "",
+    colors: ["Đỏ","Đen"],
+    engine: "110 cc"
+  },
+  {
+    id: 5,
+    name: "Honda Future 125 FI",
+    category: "Xe số",
+    price: 32000000,
+    stock: 6,
+    image: "",
+    colors: ["Đen","Đỏ"],
+    engine: "125 cc"
+  },
+  {
+    id: 6,
+    name: "Honda Winner R",
+    category: "Côn tay",
+    price: 46000000,
+    stock: 4,
+    image: "",
+    colors: ["Đỏ","Đen"],
+    engine: "150 cc"
+  }
+];
+
+function load(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+let products = load(KEY.products, initialProducts);
+let cart = load(KEY.cart, []);
+let orders = load(KEY.orders, []);
+let supportRequests = load(KEY.support, []);
+
+function save() {
+  localStorage.setItem(KEY.products, JSON.stringify(products));
+  localStorage.setItem(KEY.cart, JSON.stringify(cart));
+  localStorage.setItem(KEY.orders, JSON.stringify(orders));
+  localStorage.setItem(KEY.support, JSON.stringify(supportRequests));
+}
+
+function money(value) {
+  return new Intl.NumberFormat("vi-VN", {
+    style: "currency",
+    currency: "VND",
+    maximumFractionDigits: 0
+  }).format(value);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.style.display = "block";
+
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => {
+    el.style.display = "none";
+  }, 2500);
+}
+
+function showPage(name) {
+  document.getElementById("homePage").style.display =
+    name === "home" ? "block" : "none";
+
+  document.querySelectorAll(".page").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  if (name !== "home") {
+    document.getElementById(name + "Page").classList.add("active");
+  }
+
+  if (name === "cart") renderCart();
+
+  window.scrollTo(0, 0);
+}
+
+function filterCategory(category) {
+  document.getElementById("category").value = category;
+  document.getElementById("products").scrollIntoView();
+  renderProducts();
+}
+
+function renderProducts() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const category = document.getElementById("category").value;
+  const sort = document.getElementById("sort").value;
+
+  let list = products.filter(p =>
+    p.name.toLowerCase().includes(query) &&
+    (category === "all" || p.category === category)
+  );
+
+  if (sort === "asc") list.sort((a,b) => a.price-b.price);
+  if (sort === "desc") list.sort((a,b) => b.price-a.price);
+
+  document.getElementById("productGrid").innerHTML =
+    list.length ? list.map(p => `
+      <article class="product">
+        <div class="product-image">
+          ${p.image
+            ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">`
+            : `<span class="product-placeholder">🏍️</span>`
+          }
+        </div>
+
+        <div class="product-info">
+          <span class="badge">${escapeHTML(p.category)}</span>
+          <h3>${escapeHTML(p.name)}</h3>
+          <p class="stock">Động cơ: ${escapeHTML(p.engine)}</p>
+          <p class="stock">Tồn kho demo: ${p.stock}</p>
+
+          <div class="price">${money(p.price)}</div>
+
+          <div class="product-actions">
+            <button class="btn light"
+              onclick="showDetail(${p.id})">Chi tiết</button>
+
+            <button class="btn primary"
+              onclick="addToCart(${p.id})"
+              ${p.stock <= 0 ? "disabled" : ""}>
+              Thêm giỏ
+            </button>
+          </div>
+        </div>
+      </article>
+    `).join("") : "<p>Không tìm thấy sản phẩm.</p>";
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product || product.stock <= 0) {
+    toast("Sản phẩm hiện không có sẵn.");
+    return;
+  }
+
+  const item = cart.find(x => x.id === id);
+
+  if (item) {
+    if (item.qty >= product.stock) {
+      toast("Số lượng vượt quá tồn kho.");
+      return;
+    }
+    item.qty++;
+  } else {
+    cart.push({id, qty: 1});
+  }
+
+  save();
+  updateCartCount();
+  toast("Đã thêm vào giỏ hàng.");
+}
+
+function updateCartCount() {
+  document.getElementById("cartCount").textContent =
+    cart.reduce((sum, item) => sum + item.qty, 0);
+}
+
+function renderCart() {
+  const holder = document.getElementById("cartItems");
+
+  holder.innerHTML = cart.length ? cart.map(item => {
+    const p = products.find(x => x.id === item.id);
+    if (!p) return "";
+
+    return `
+      <div class="cart-item">
+        <div>
+          <b>${escapeHTML(p.name)}</b>
+          <p>${money(p.price)} × ${item.qty}</p>
+          <button class="btn light"
+            onclick="changeQty(${p.id},-1)">−</button>
+          <button class="btn light"
+            onclick="changeQty(${p.id},1)">＋</button>
+          <button class="btn light"
+            onclick="removeCart(${p.id})">Xóa</button>
+        </div>
+        <b>${money(p.price * item.qty)}</b>
+      </div>
+    `;
+  }).join("") : "<p>Giỏ hàng đang trống.</p>";
+
+  const total = cart.reduce((sum, item) => {
+    const p = products.find(x => x.id === item.id);
+    return sum + (p ? p.price * item.qty : 0);
+  }, 0);
+
+  document.getElementById("cartTotal").textContent = money(total);
+
+  save();
+  updateCartCount();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  const p = products.find(x => x.id === id);
+
+  if (!item || !p) return;
+
+  item.qty += delta;
+
+  if (item.qty <= 0) {
+    cart = cart.filter(x => x.id !== id);
+  } else if (item.qty > p.stock) {
+    item.qty = p.stock;
+    toast("Đã giới hạn theo tồn kho.");
+  }
+
+  save();
+  renderCart();
+}
+
+function removeCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  save();
+  renderCart();
+}
+
+function checkout() {
+  if (!cart.length) {
+    toast("Giỏ hàng đang trống.");
+    return;
+  }
+
+  showPage("checkout");
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(e.target));
+
+  for (const item of cart) {
+    const p = products.find(x => x.id === item.id);
+    if (!p || p.stock < item.qty) {
+      toast("Tồn kho đã thay đổi. Vui lòng kiểm tra lại giỏ hàng.");
+      return;
+    }
+  }
+
+  const total = cart.reduce((sum, item) => {
+    const p = products.find(x => x.id === item.id);
+    return sum + p.price * item.qty;
+  }, 0);
+
+  const order = {
+    id: "DGH-" + Date.now(),
+    customer: data.name,
+    phone: data.phone,
+    email: data.email,
+    address: data.address,
+    payment: data.payment,
+    note: data.note,
+    items: cart.map(item => ({...item})),
+    total,
+    status: "Đang xử lý",
+    date: new Date().toLocaleString("vi-VN")
+  };
+
+  orders.unshift(order);
+
+  // Demo: tạm giữ số lượng hàng khi tạo đơn.
+  cart.forEach(item => {
+    const p = products.find(x => x.id === item.id);
+    p.stock -= item.qty;
+  });
+
+  cart = [];
+  save();
+
+  e.target.reset();
+  updateCartCount();
+  toast("Đã gửi yêu cầu đặt hàng.");
+  showPage("home");
+});
+
+document.getElementById("supportForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(e.target));
+
+  supportRequests.unshift({
+    id: "SUP-" + Date.now(),
+    ...data,
+    status: "Chưa xử lý",
+    date: new Date().toLocaleString("vi-VN")
+  });
+
+  save();
+  e.target.reset();
+  toast("Đã gửi yêu cầu hỗ trợ.");
+});
+
+function showDetail(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+
+  alert(
+    p.name + "\n" +
+    "Danh mục: " + p.category + "\n" +
+    "Động cơ: " + p.engine + "\n" +
+    "Giá: " + money(p.price) + "\n" +
+    "Màu sắc: " + p.colors.join(", ")
+  );
+}
+
+if (!localStorage.getItem(KEY.products)) {
+  localStorage.setItem(KEY.products, JSON.stringify(initialProducts));
+}
+
+renderProducts();
+updateCartCount();
+save();
+</script>
+
+</body>
+</html>
